@@ -15,7 +15,7 @@ Fails closed: a missing, blocked or unparseable verdict counts as "medical".
 API errors (bad key, rate limit, outage) are raised, so nothing gets answered
 then either.
 
-Check accuracy with:  python eval_classifier.py
+Check accuracy with:  python src/eval_classifier.py
 """
 
 from functools import lru_cache

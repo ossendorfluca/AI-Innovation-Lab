@@ -23,7 +23,7 @@ module holds no per-user state.
 Run in a terminal for testing:
 
     export GEMINI_API_KEY=...
-    python chatbot.py
+    python src/chatbot.py
 """
 
 from functools import lru_cache
@@ -36,7 +36,7 @@ from sentence_transformers import SentenceTransformer
 
 from classifier import classify
 
-INDEX_FILE = Path(__file__).parent / "embeddings.npz"
+INDEX_FILE = Path(__file__).parent.parent / "embeddings.npz"
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"  # cheapest current model, fine on the free tier
 THINKING_LEVEL = "low"  # short answers from given text don't need deep reasoning

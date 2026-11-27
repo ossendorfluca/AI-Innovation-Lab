@@ -397,7 +397,7 @@ requests, calls the chat service and maps errors to HTTP status codes.
 
 *Directory/File Location*
 
-`server.py`
+`src/server.py`
 
 *Fulfilled Requirements*
 
@@ -420,12 +420,12 @@ through retrieval and the answering model.
 `answer(question: str, history: list[dict] | None = None, lang: str | None = None) -> dict`
 returns `{"answer", "sources", "blocked", "history"}`. Raises
 `google.genai.errors.APIError` on API failures and `ValueError` if no
-API key is set. A command-line loop (`python chatbot.py`) exists for
+API key is set. A command-line loop (`python src/chatbot.py`) exists for
 testing.
 
 *Directory/File Location*
 
-`chatbot.py`
+`src/chatbot.py`
 
 *Fulfilled Requirements*
 
@@ -457,7 +457,7 @@ Fails closed: an empty, blocked or unparseable verdict counts as
 
 *Directory/File Location*
 
-`classifier.py`
+`src/classifier.py`
 
 *Fulfilled Requirements*
 
@@ -506,7 +506,7 @@ document changes.
 
 *Interface(s)*
 
-`python embedding.py`; reads the file list `DOCUMENTS`, writes
+`python src/embedding.py`; reads the file list `DOCUMENTS`, writes
 `embeddings.npz`.
 
 Before chunking, the indexer removes text that is not patient
@@ -521,7 +521,7 @@ The source files themselves stay unchanged.
 
 *Directory/File Location*
 
-`embedding.py`
+`src/embedding.py`
 
 ### Classifier Evaluation {#_classifier_evaluation}
 
@@ -534,11 +534,11 @@ any medical question was missed.
 
 *Interface(s)*
 
-`python eval_classifier.py [--limit N]`; reads `classifier_testset.json`.
+`python src/eval_classifier.py [--limit N]`; reads `classifier_testset.json`.
 
 *Directory/File Location*
 
-`eval_classifier.py`, `classifier_testset.json`
+`src/eval_classifier.py`, `classifier_testset.json` (project root)
 
 *Open Issues/Problems/Risks*
 
@@ -852,7 +852,7 @@ every further request to the same server, including the chat requests.
 
 ## Building the Knowledge Base {#_runtime_indexing}
 
-1. A developer runs `python embedding.py`.
+1. A developer runs `python src/embedding.py`.
 2. For each document in `DOCUMENTS`: load text, split into paragraphs
    and sentences, merge into chunks.
 3. The embedding model (downloaded from Hugging Face on first use)
@@ -864,7 +864,7 @@ The server must be restarted afterwards to load the new index.
 
 ## Evaluating the Classifier {#_runtime_evaluation}
 
-1. A developer runs `python eval_classifier.py`.
+1. A developer runs `python src/eval_classifier.py`.
 2. Each of the 69 test cases (36 `allowed`, 33 `medical`, some with a
    previous message) is classified, with 6 seconds between calls.
 3. On HTTP 429 the script waits 30, 60, 90 … seconds and retries, up to
@@ -888,7 +888,7 @@ flowchart LR
             SAF["Safari<br/>index.html"]
         end
         subgraph LAP["Laptop (Linux)"]
-            UV["uvicorn server:app<br/>--host 0.0.0.0 --port 8000"]
+            UV["uvicorn server:app --app-dir src<br/>--host 0.0.0.0 --port 8000"]
             VENV[".venv: Python 3.12,<br/>FastAPI, sentence-transformers,<br/>google-genai, torch (CPU)"]
             FILES["frontend/, docs/,<br/>embeddings.npz"]
             HFC["Hugging Face model cache"]
@@ -947,7 +947,7 @@ cd AI-Innovation-Lab
 source .venv/bin/activate
 export GEMINI_API_KEY=...          # or GOOGLE_API_KEY
 export DEMO_PASSWORD=...           # at least 10 characters; user name "demo"
-uvicorn server:app --host 0.0.0.0 --port 8000
+uvicorn server:app --app-dir src --host 0.0.0.0 --port 8000
 ```
 
 | Environment variable | Required | Used by | Meaning |
@@ -961,8 +961,8 @@ Files on the laptop:
 
 | Path | Content |
 |---|---|
-| `server.py`, `chatbot.py`, `classifier.py` | Runtime code |
-| `embedding.py`, `eval_classifier.py`, `classifier_testset.json` | Offline tools |
+| `src/server.py`, `src/chatbot.py`, `src/classifier.py` | Runtime code |
+| `src/embedding.py`, `src/eval_classifier.py`, `classifier_testset.json` | Offline tools |
 | `frontend/` | `index.html`, four robot images |
 | `docs/` | Source documents and transcription |
 | `embeddings.npz` | Knowledge base index |
@@ -1007,7 +1007,7 @@ channel to the medical staff.
   answer text contains no source reference because it is read aloud.
   Citing an approved source for each response (explainability) is
   only available in the command-line test
-  loop (`python chatbot.py`) today.
+  loop (`python src/chatbot.py`) today.
 - The static texts of the frontend (CT walkthrough,
   FAQ) are separate from the knowledge base and have not been checked
   against approved sources (see R-09).

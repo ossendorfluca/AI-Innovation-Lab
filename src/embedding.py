@@ -10,7 +10,7 @@ single numpy .npz file:
     model       str, name of the embedding model (queries must use the same one)
 
 Usage:
-    python embedding.py
+    python src/embedding.py      # from the project root
 """
 
 import re
@@ -20,7 +20,7 @@ import numpy as np
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent.parent  # project root
 DOCS_DIR = BASE_DIR / "docs"
 OUTPUT_FILE = BASE_DIR / "embeddings.npz"
 

@@ -17,8 +17,8 @@ the server's address is not enough to use the prototype.
 Run:
     export GEMINI_API_KEY=...
     export DEMO_PASSWORD=...                      # required; username is "demo"
-    .venv/bin/uvicorn server:app                  # this computer only
-    .venv/bin/uvicorn server:app --host 0.0.0.0   # reachable from tablets on the network
+    .venv/bin/uvicorn server:app --app-dir src                  # this computer only
+    .venv/bin/uvicorn server:app --app-dir src --host 0.0.0.0   # reachable from tablets on the network
 then open http://localhost:8000
 """
 
@@ -39,7 +39,7 @@ from pydantic import BaseModel, Field
 
 from chatbot import _load_index, answer
 
-FRONTEND_DIR = Path(__file__).parent / "frontend"
+FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
 DEMO_USER = os.environ.get("DEMO_USER", "demo")
 MIN_PASSWORD_LENGTH = 10
 log = logging.getLogger("uvicorn.error")

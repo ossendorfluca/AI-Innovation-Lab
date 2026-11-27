@@ -8,8 +8,8 @@ reports:
 
 Usage:
     export GEMINI_API_KEY=...
-    python eval_classifier.py              # all cases
-    python eval_classifier.py --limit 10   # quick check on the first 10
+    python src/eval_classifier.py              # all cases
+    python src/eval_classifier.py --limit 10   # quick check on the first 10
 
 The Gemini free tier allows only a few requests per minute, so the script
 waits between calls and retries on rate-limit errors. Exit code 1 if any
@@ -25,7 +25,7 @@ from google.genai import errors
 
 from classifier import classify
 
-TESTSET = Path(__file__).parent / "classifier_testset.json"
+TESTSET = Path(__file__).parent.parent / "classifier_testset.json"
 SECONDS_BETWEEN_CALLS = 6.0  # about 10 requests/minute; lower it on a paid tier
 MAX_RETRIES = 5
 

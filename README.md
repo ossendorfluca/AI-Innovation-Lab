@@ -15,9 +15,9 @@ python3 -m venv .venv
 
 export GEMINI_API_KEY=your-key
 export DEMO_PASSWORD=choose-a-password   # at least 10 characters
-.venv/bin/uvicorn server:app
+.venv/bin/uvicorn server:app --app-dir src
 ```
 
 Open http://localhost:8000 and log in with the username `demo` and your `DEMO_PASSWORD`.
 
-The first start downloads the embedding model, so it takes a little longer. The search index (`embeddings.npz`) is included; rebuild it with `.venv/bin/python embedding.py` only after changing the documents in `docs/`. To use the app from a tablet on the same network, start the server with `--host 0.0.0.0` and open `http://<your-computer's-IP>:8000` on the tablet.
+The first start downloads the embedding model, so it takes a little longer. The search index (`embeddings.npz`) is included; rebuild it with `.venv/bin/python src/embedding.py` only after changing the documents in `docs/`. To use the app from a tablet on the same network, start the server with `--host 0.0.0.0` and open `http://<your-computer's-IP>:8000` on the tablet.
